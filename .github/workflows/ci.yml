@@ -18,6 +18,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Unused locals, files, exports and dependencies, over the whole tree.
+      - run: npm run deadcode
       - run: npm test
       - run: npm run build
       - run: npm publish --dry-run

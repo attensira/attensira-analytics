@@ -32,6 +32,7 @@
   "scripts": {
     "build": "tsup",
     "clean": "rimraf dist",
+    "deadcode": "tsc --noEmit --noUnusedLocals --noUnusedParameters && knip --no-config-hints",
     "test": "node --experimental-strip-types --test src/**/*.test.ts",
     "prepublishOnly": "npm run build",
     "release": "npm publish --access public",
@@ -44,6 +45,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
+    "knip": "^6.59.0",
     "rimraf": "^6.0.1",
     "tsup": "^8.0.1",
     "typescript": "^5.6.2"
